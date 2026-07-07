@@ -19,8 +19,12 @@ class UserPrefViewModel @Inject constructor(
     private val _themeSelection = MutableStateFlow(Colors.ORANGETHEME)
     val themeSelection = _themeSelection.asStateFlow()
 
+    private val _onboardingCompleted = MutableStateFlow(false)
+    val onboardingCompleted = _onboardingCompleted.asStateFlow()
+
     init {
         observeThemeSelection()
+        observeOnboardingCompleted()
     }
 
     private fun observeThemeSelection() {
@@ -31,10 +35,25 @@ class UserPrefViewModel @Inject constructor(
         }
     }
 
+    private fun observeOnboardingCompleted() {
+        viewModelScope.launch(Dispatchers.IO) {
+            userPrefUseCase.getOnboardingCompleted().collect { completed ->
+                _onboardingCompleted.value = completed
+            }
+        }
+    }
+
     fun updateThemeSelection(theme: String) {
         _themeSelection.value = theme
         viewModelScope.launch(Dispatchers.IO) {
             userPrefUseCase.updateThemeSelection(theme = theme)
+        }
+    }
+
+    fun completeOnboarding() {
+        _onboardingCompleted.value = true
+        viewModelScope.launch(Dispatchers.IO) {
+            userPrefUseCase.completeOnboarding()
         }
     }
 }

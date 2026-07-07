@@ -50,14 +50,24 @@ import com.example.audiotrimmer.presentation.Screens.VideoSpeedSuccessScreen
 import com.example.audiotrimmer.presentation.Screens.VideoTrimErrorScreen
 import com.example.audiotrimmer.presentation.Screens.VideoTrimSuccessScreen
 import com.example.audiotrimmer.presentation.Screens.VideoTrimmerScreen
+import com.example.audiotrimmer.presentation.OnboardingScreen.OnboardingScreen
+import com.example.audiotrimmer.presentation.ViewModel.UserPrefViewModel
+import androidx.hilt.navigation.compose.hiltViewModel
 
 
 @OptIn(UnstableApi::class)
 @Composable
 fun MainApp() {
     val navcontroller = rememberNavController()
-    NavHost(navController = navcontroller, startDestination = SELECTFEATURESCREEN) {
+    NavHost(navController = navcontroller, startDestination = SPLASHSCREEN) {
 
+        composable<SPLASHSCREEN> {
+            SplashScreen(navController = navcontroller)
+        }
+        composable<ONBOARDINGSCREEN> {
+            val userPrefViewModel: UserPrefViewModel = hiltViewModel()
+            OnboardingScreen(navController = navcontroller, userPrefViewModel = userPrefViewModel)
+        }
         composable <SELECTFEATURESCREEN>{
             SelectFeatureScreen(navController = navcontroller)
         }

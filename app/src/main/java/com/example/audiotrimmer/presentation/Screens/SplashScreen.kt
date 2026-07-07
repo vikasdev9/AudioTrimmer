@@ -19,14 +19,23 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import com.example.audiotrimmer.R
+import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.example.audiotrimmer.presentation.Navigation.ONBOARDINGSCREEN
 import com.example.audiotrimmer.presentation.Navigation.SELECTFEATURESCREEN
+import com.example.audiotrimmer.presentation.Navigation.SPLASHSCREEN
+import com.example.audiotrimmer.presentation.ViewModel.UserPrefViewModel
 import kotlinx.coroutines.delay
 
 @Composable
-fun SplashScreen(navController: NavController) {
+fun SplashScreen(
+    navController: NavController,
+    userPrefViewModel: UserPrefViewModel = hiltViewModel()
+) {
 
     val scale = remember { Animatable(0.8f) }
     var dots by remember { mutableStateOf("") }
+    val onboardingCompleted by userPrefViewModel.onboardingCompleted.collectAsStateWithLifecycle()
 
     val infiniteTransition = rememberInfiniteTransition()
 
@@ -49,10 +58,16 @@ fun SplashScreen(navController: NavController) {
         )
     }
 
-    LaunchedEffect(Unit) {
+    LaunchedEffect(onboardingCompleted) {
         delay(2000)
-        navController.navigate(SELECTFEATURESCREEN) {
-            popUpTo("splash") { inclusive = true }
+        if (onboardingCompleted) {
+            navController.navigate(SELECTFEATURESCREEN) {
+                popUpTo(SPLASHSCREEN) { inclusive = true }
+            }
+        } else {
+            navController.navigate(ONBOARDINGSCREEN) {
+                popUpTo(SPLASHSCREEN) { inclusive = true }
+            }
         }
     }
 

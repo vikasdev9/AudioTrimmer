@@ -97,5 +97,5 @@ app/src/main/java/com/example/audiotrimmer/
 5. Create a `local.properties` file if you have specific API keys (RevenueCat/AdMob).
 6. Run the app on an emulator or physical device.
 
----
+---  
 *Developed with ❤️ by the AudioTrimmer Team*

@@ -17,4 +17,12 @@ class UserPrefRepositoryImpl @Inject constructor(
     override suspend fun updateThemeSelection(theme: String) {
         userPrefrenceStore.updateThemeSelection(theme = theme)
     }
+
+    override fun getOnboardingCompleted(): Flow<Boolean> {
+        return userPrefrenceStore.onboardingCompleted
+    }
+
+    override suspend fun completeOnboarding() {
+        userPrefrenceStore.completeOnboarding()
+    }
 }

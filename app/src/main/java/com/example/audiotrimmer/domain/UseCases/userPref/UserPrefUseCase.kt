@@ -14,4 +14,12 @@ class UserPrefUseCase @Inject constructor(
     suspend fun updateThemeSelection(theme: String) {
         repository.updateThemeSelection(theme = theme)
     }
+
+    fun getOnboardingCompleted(): Flow<Boolean> {
+        return repository.getOnboardingCompleted()
+    }
+
+    suspend fun completeOnboarding() {
+        repository.completeOnboarding()
+    }
 }

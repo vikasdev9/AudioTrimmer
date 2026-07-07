@@ -146,3 +146,9 @@ object VIDEOSPEEDSUCCESSSTATE
 
 @Serializable
 object VIDEOSPEEDERRORSTATE
+
+@Serializable
+object ONBOARDINGSCREEN
+
+@Serializable
+object SPLASHSCREEN
