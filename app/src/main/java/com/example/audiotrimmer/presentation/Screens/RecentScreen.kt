@@ -49,6 +49,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -73,10 +74,13 @@ import kotlinx.coroutines.withContext
 fun RecentScreen(
     navController: NavController,
     recentViewModel: RecentViewModel = hiltViewModel(),
-    adsViewModel: AdsViewModel = hiltViewModel()
+    adsViewModel: AdsViewModel = hiltViewModel(),
+    showAd: Boolean = true,
+    backgroundColor: Color = MaterialTheme.colorScheme.background
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
+    // ... rest of logic remains same ...
     val state by recentViewModel.getAllRecentEntriesState.collectAsState()
     val deleteState by recentViewModel.deleteRecentEntryState.collectAsState()
     val searchQuery by recentViewModel.searchQueryState.collectAsState()
@@ -133,14 +137,16 @@ fun RecentScreen(
     LaunchedEffect(Unit) {
         recentViewModel.getAllRecentEntries()
 
-        // Launch ad on screen open - if it fails, just continue silently
-        val activity = context as? Activity
-        if (activity != null) {
-            adsViewModel.requestAndShowAd(
-                activity = activity,
-                onAdDismissed = { /* Do nothing */ },
-                onAdFailed = { /* Do nothing, silently continue */ }
-            )
+        if (showAd) {
+            // Launch ad on screen open - if it fails, just continue silently
+            val activity = context as? Activity
+            if (activity != null) {
+                adsViewModel.requestAndShowAd(
+                    activity = activity,
+                    onAdDismissed = { /* Do nothing */ },
+                    onAdFailed = { /* Do nothing, silently continue */ }
+                )
+            }
         }
     }
 
@@ -202,7 +208,7 @@ fun RecentScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background)
+            .background(backgroundColor)
     ) {
         Box(
             modifier = Modifier
@@ -401,7 +407,9 @@ fun RecentScreen(
             }
         }
 
-        BannerAdView(modifier = Modifier.fillMaxWidth())
+        if (showAd) {
+            BannerAdView(modifier = Modifier.fillMaxWidth())
+        }
     }
 }
 
